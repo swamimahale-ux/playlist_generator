@@ -1,0 +1,243 @@
+:root {
+  --sky-500: #7c9382;
+  --teal-700: #5b7c7e;
+  --cherry-500: #7c9382;
+  --cherry-700: #5b7c7e;
+  --text: #1f2d2b;
+  --muted: #4f6260;
+  --shadow-soft: 0 16px 30px rgba(31, 45, 43, 0.12);
+  --sky-rgb: 124, 147, 130;
+  --teal-rgb: 91, 124, 126;
+  --accent-rgb: 0, 188, 212;
+  --accent-dark-rgb: 0, 151, 167;
+  --cherry-rgb: 255, 107, 107;
+  --surface: #ffffff;
+  --surface-strong: rgba(255, 255, 255, 0.85);
+  --page-bg: #e4ebe8;
+  --bg-anim-1: rgba(124, 147, 130, 0.22);
+  --bg-anim-2: rgba(91, 124, 126, 0.18);
+  --bg-anim-3: rgba(0, 188, 212, 0.16);
+  --bg-anim-4: rgba(255, 107, 107, 0.14);
+  --music-1: 0, 188, 212;
+  --music-2: 91, 124, 126;
+  --music-3: 255, 107, 107;
+
+  font-family: -apple-system, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Arial,
+    sans-serif;
+  color: var(--text);
+  background-color: var(--page-bg);
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-weight: 600;
+  background: var(--page-bg);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: -20% -10% -20% -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, var(--bg-anim-1), transparent 55%),
+    radial-gradient(circle at 80% 10%, var(--bg-anim-2), transparent 55%),
+    radial-gradient(circle at 10% 80%, var(--bg-anim-3), transparent 60%),
+    radial-gradient(circle at 90% 70%, var(--bg-anim-4), transparent 60%);
+  animation: ambientDrift 18s ease-in-out infinite;
+  opacity: 0.9;
+}
+
+body::after {
+  animation: ambientPulse 22s ease-in-out infinite;
+  opacity: 0.6;
+  filter: blur(8px);
+}
+
+body[data-theme='dark'] {
+  --sky-500: #f2f5f8;
+  --teal-700: #ffffff;
+  --cherry-500: #b7c0c9;
+  --cherry-700: #f0f4f8;
+  --text: #ffffff;
+  --muted: #eef2f6;
+  --shadow-soft: 0 18px 36px rgba(0, 0, 0, 0.4);
+  --sky-rgb: 58, 66, 75;
+  --teal-rgb: 86, 96, 106;
+  --accent-rgb: 232, 238, 244;
+  --accent-dark-rgb: 200, 210, 220;
+  --cherry-rgb: 232, 238, 244;
+  --surface: #232a33;
+  --surface-strong: rgba(35, 42, 51, 0.95);
+  --page-bg: #0b0e12;
+  --bg-anim-1: rgba(40, 48, 58, 0.45);
+  --bg-anim-2: rgba(22, 28, 36, 0.6);
+  --bg-anim-3: rgba(90, 98, 108, 0.35);
+  --bg-anim-4: rgba(120, 128, 138, 0.2);
+  --music-1: 232, 238, 244;
+  --music-2: 160, 170, 182;
+  --music-3: 120, 130, 142;
+}
+
+body[data-theme='cherry-sky'] {
+  --sky-500: #4fb1d2;
+  --teal-700: #2c7aa2;
+  --cherry-500: #e43f57;
+  --cherry-700: #b11e3a;
+  --text: #1d2226;
+  --muted: #4b5a66;
+  --shadow-soft: 0 16px 30px rgba(39, 43, 51, 0.14);
+  --sky-rgb: 79, 177, 210;
+  --teal-rgb: 44, 122, 162;
+  --accent-rgb: 73, 179, 222;
+  --accent-dark-rgb: 44, 150, 200;
+  --cherry-rgb: 228, 63, 87;
+  --surface: #ffffff;
+  --surface-strong: rgba(255, 255, 255, 0.9);
+  --page-bg: #e6f3f9;
+  --bg-anim-1: rgba(79, 177, 210, 0.35);
+  --bg-anim-2: rgba(228, 63, 87, 0.28);
+  --bg-anim-3: rgba(44, 122, 162, 0.25);
+  --bg-anim-4: rgba(228, 63, 87, 0.2);
+  --music-1: 79, 177, 210;
+  --music-2: 228, 63, 87;
+  --music-3: 44, 122, 162;
+}
+
+body[data-theme='sunburst'] {
+  --sky-500: #f4c22b;
+  --teal-700: #b31212;
+  --cherry-500: #d92222;
+  --cherry-700: #8f0b0b;
+  --text: #2b0b0b;
+  --muted: #6b1a1a;
+  --shadow-soft: 0 16px 30px rgba(80, 10, 10, 0.22);
+  --sky-rgb: 244, 194, 43;
+  --teal-rgb: 179, 18, 18;
+  --accent-rgb: 244, 194, 43;
+  --accent-dark-rgb: 217, 34, 34;
+  --cherry-rgb: 217, 34, 34;
+  --surface: #fff6d6;
+  --surface-strong: rgba(255, 246, 214, 0.92);
+  --page-bg: #ffe38a;
+  --bg-anim-1: rgba(244, 194, 43, 0.5);
+  --bg-anim-2: rgba(217, 34, 34, 0.3);
+  --bg-anim-3: rgba(244, 194, 43, 0.35);
+  --bg-anim-4: rgba(179, 18, 18, 0.25);
+  --music-1: 244, 194, 43;
+  --music-2: 217, 34, 34;
+  --music-3: 179, 18, 18;
+}
+
+body[data-theme='electric'] {
+  --sky-500: #8fb2ff;
+  --teal-700: #f0f6ff;
+  --cherry-500: #2fe18d;
+  --cherry-700: #7aa1ff;
+  --text: #f5f8ff;
+  --muted: #c7d6ff;
+  --shadow-soft: 0 18px 36px rgba(4, 10, 24, 0.45);
+  --sky-rgb: 12, 36, 88;
+  --teal-rgb: 8, 22, 52;
+  --accent-rgb: 34, 96, 255;
+  --accent-dark-rgb: 10, 50, 140;
+  --cherry-rgb: 47, 225, 141;
+  --surface: #0f1b38;
+  --surface-strong: rgba(12, 22, 44, 0.95);
+  --page-bg: #070f22;
+  --bg-anim-1: rgba(26, 84, 230, 0.5);
+  --bg-anim-2: rgba(6, 20, 50, 0.7);
+  --bg-anim-3: rgba(47, 225, 141, 0.25);
+  --bg-anim-4: rgba(16, 54, 160, 0.35);
+  --music-1: 34, 96, 255;
+  --music-2: 47, 225, 141;
+  --music-3: 120, 161, 255;
+}
+
+body[data-theme='pink'] {
+  --sky-500: #ff7ac8;
+  --teal-700: #7a1f5c;
+  --cherry-500: #ff4fa3;
+  --cherry-700: #b01263;
+  --text: #2b1222;
+  --muted: #6a2b51;
+  --shadow-soft: 0 16px 30px rgba(74, 20, 52, 0.2);
+  --sky-rgb: 255, 122, 200;
+  --teal-rgb: 122, 31, 92;
+  --accent-rgb: 255, 79, 163;
+  --accent-dark-rgb: 176, 18, 99;
+  --cherry-rgb: 255, 79, 163;
+  --surface: #fff0f8;
+  --surface-strong: rgba(255, 240, 248, 0.94);
+  --page-bg: #ffd6ea;
+  --bg-anim-1: rgba(255, 122, 200, 0.45);
+  --bg-anim-2: rgba(255, 79, 163, 0.3);
+  --bg-anim-3: rgba(255, 182, 218, 0.25);
+  --bg-anim-4: rgba(176, 18, 99, 0.2);
+  --music-1: 255, 79, 163;
+  --music-2: 255, 122, 200;
+  --music-3: 176, 18, 99;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+}
+
+p {
+  color: var(--muted);
+}
+
+code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(var(--accent-rgb), 0.12);
+}
+
+@keyframes ambientDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -2%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ambientPulse {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-2%, 2%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
